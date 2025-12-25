@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشاور توسعه فردی | برنامه افزایش اعتماد به نفس با هوش مصنوعی</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iranian-sans@5.0.0/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- کتابخانه jsPDF برای تولید PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <style>
+        /* تعریف متغیرهای رنگ */
+        :root {
+            --primary-color: #81ecec;
+            --primary-dark: #4bcbcc;
+            --primary-light: #a9f4f4;
+            --text-color: #333;
+            --light-bg: #f8f9fa;
+            --dark-bg: #2c3e50;
+            --white: #ffffff;
+        }
+        
+        /* استایل های عمومی */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Iranian Sans', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--dark-bg);
+            margin-bottom: 1rem;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--dark-bg);
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(129, 236, 236, 0.4);
+        }
+        
+        .btn-secondary {
+            background-color: var(--dark-bg);
+            color: var(--white);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #1a252f;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            position: relative;
+            color: var(--dark-bg);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+        
+        /* هدر و ناوبری */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--dark-bg);
+        }
+        
+        .logo span {
+            color: var(--primary-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-right: 30px;
+        }
+        
+        nav ul li:last-child {
+            margin-right: 0;
+        }
+        
+        nav ul li a {
+            font-weight: 500;
+            font-size: 1.1rem;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--dark-bg);
+            cursor: pointer;
+        }
+        
+        /* بخش اصلی */
+        .hero {
+            background: linear-gradient(135deg, rgba(129, 236, 236, 0.1) 0%, rgba(129, 236, 236, 0.2) 100%);
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+            z-index: -1;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.3;
+            text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.8);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: #555;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        /* بخش هوش مصنوعی */
+        .ai-section {
+            background-color: var(--white);
+        }
+        
+        .ai-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .ai-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .ai-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .ai-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            height: 350px;
+            object-fit: cover;
+        }
+        
+        .ai-form {
+            background-color: var(--light-bg);
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: 'Iranian Sans', sans-serif;
+        }
+        
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        /* بخش نمایش برنامه تولید شده */
+        .program-result {
+            background-color: #e8f6f6;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border-right: 5px solid var(--primary-color);
+            display: none;
+        }
+        
+        .program-result.active {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .pdf-preview {
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 1px solid #ddd;
+        }
+        
+        .pdf-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        /* بخش خدمات */
+        .services {
+            background-color: var(--light-bg);
+        }
+        
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .service-image {
+            width: 100%;
+            height: 200px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+        
+        /* بخش مقالات */
+        .articles {
+            background-color: var(--white);
+        }
+        
+        .articles-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .article-card {
+            background-color: var(--light-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        
+        .article-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .article-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .article-content {
+            padding: 20px;
+        }
+        
+        /* بخش برنامه‌های نمونه */
+        .sample-programs {
+            background-color: var(--light-bg);
+        }
+        
+        .programs-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .program-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        
+        .program-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .program-card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+        
+        .program-image {
+            width: 100%;
+            height: 180px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+        
+        /* بخش گالری تصاویر انگیزشی */
+        .gallery-section {
+            background-color: var(--white);
+        }
+        
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .gallery-caption {
+            padding: 15px;
+            background-color: var(--light-bg);
+            text-align: center;
+        }
+        
+        /* بخش درباره ما */
+        .about-image {
+            width: 100%;
+            height: 300px;
+            border-radius: 10px;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* فوتر */
+        footer {
+            background-color: var(--dark-bg);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        
+        .footer-about {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .footer-links {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .footer-links h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links ul li a:hover {
+            color: var(--primary-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* پاسخگویی موبایل */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .gallery-container {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                width: 80%;
+                height: calc(100vh - 80px);
+                background-color: var(--white);
+                transition: right 0.3s ease;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                z-index: 999;
+            }
+            
+            nav.active {
+                right: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                padding: 30px;
+            }
+            
+            nav ul li {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .pdf-actions {
+                flex-direction: column;
+            }
+            
+            .gallery-container {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+        
+        /* انیمیشن ها */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        /* پیش‌نمایش PDF */
+        .pdf-preview-content {
+            font-family: 'Iranian Sans', sans-serif;
+            line-height: 1.6;
+        }
+        
+        .pdf-preview-content h3 {
+            color: var(--primary-dark);
+            margin: 15px 0 10px;
+        }
+        
+        .pdf-preview-content ul {
+            padding-right: 20px;
+            margin: 10px 0;
+        }
+        
+        .pdf-preview-content li {
+            margin-bottom: 8px;
+        }
+        
+        .program-day {
+            background-color: #f8f9fa;
+            padding: 10px 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-right: 3px solid var(--primary-color);
+        }
+        
+        /* استایل برای تصاویر لود نشده */
+        .image-placeholder {
+            background-color: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-bg);
+            font-size: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- هدر و منوی ناوبری -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">مشاور <span>توسعه فردی</span></div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home">صفحه اصلی</a></li>
+                    <li><a href="#about">درباره ما</a></li>
+                    <li><a href="#services">خدمات ما</a></li>
+                    <li><a href="#articles">مقالات</a></li>
+                    <li><a href="#gallery">گالری انگیزشی</a></li>
+                    <li><a href="#ai-program" class="btn">برنامه شخصی من</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- بخش اصلی (هرو) -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <h1 class="fade-in">برنامه شخصی افزایش اعتماد به نفس با هوش مصنوعی</h1>
+            <p class="fade-in">با استفاده از فناوری هوش مصنوعی، یک برنامه کاملاً شخصی‌سازی شده برای افزایش اعتماد به نفس دریافت کنید. برنامه شما به صورت فایل PDF قابل دانلود و پرینت در اختیارتان قرار خواهد گرفت.</p>
+            <div class="hero-btns fade-in">
+                <a href="#ai-program" class="btn">دریافت برنامه PDF شخصی</a>
+                <a href="#sample-programs" class="btn btn-secondary">مشاهده نمونه برنامه‌ها</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش هوش مصنوعی -->
+    <section class="ai-section" id="ai-program">
+        <div class="container">
+            <h2 class="section-title">دریافت برنامه شخصی PDF</h2>
+            <div class="ai-container">
+                <div class="ai-content fade-in">
+                    <h3>برنامه PDF شخصی شما</h3>
+                    <p>سیستم هوش مصنوعی ما با تحلیل پاسخ‌های شما، یک برنامه قدم به قدم ۳۰ روزه برای افزایش اعتماد به نفس طراحی می‌کند. این برنامه به صورت یک فایل PDF زیبا و قابل پرینت تولید شده و شامل:</p>
+                    <ul style="padding-right: 20px; margin-top: 10px;">
+                        <li>تمرین‌های روزانه شخصی‌سازی شده</li>
+                        <li>تکنیک‌های علمی روانشناسی</li>
+                        <li>برنامه هفتگی برای بهبود مهارت‌های اجتماعی</li>
+                        <li>جایگاه برای یادداشت‌های شخصی و پیگیری پیشرفت</li>
+                        <li>منابع و مطالعات تکمیلی</li>
+                    </ul>
+                    
+                    <div class="ai-form fade-in">
+                        <h3>فرم دریافت برنامه PDF</h3>
+                        <form id="aiForm">
+                            <div class="form-group">
+                                <label for="name">نام شما:</label>
+                                <input type="text" id="name" placeholder="نام خود را وارد کنید" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="age">سن:</label>
+                                <input type="number" id="age" placeholder="سن خود را وارد کنید" min="10" max="100" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="gender">جنسیت:</label>
+                                <select id="gender" required>
+                                    <option value="">انتخاب کنید</option>
+                                    <option value="male">مرد</option>
+                                    <option value="female">زن</option>
+                                    <option value="other">سایر</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="challenge">بزرگترین چالش اعتماد به نفسی که با آن مواجه هستید:</label>
+                                <select id="challenge" required>
+                                    <option value="">یک مورد را انتخاب کنید</option>
+                                    <option value="social">ترس از صحبت در جمع یا موقعیت‌های اجتماعی</option>
+                                    <option value="decision">عدم توانایی در تصمیم گیری</option>
+                                    <option value="criticism">ترس از قضاوت یا انتقاد دیگران</option>
+                                    <option value="self-worth">احساس بی‌ارزشی یا ناتوانی</option>
+                                    <option value="expression">ناتوانی در بیان نظرات یا احساسات</option>
+                                    <option value="work">اعتماد به نفس پایین در محیط کار</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="details">توضیحات بیشتر (اختیاری):</label>
+                                <textarea id="details" placeholder="شرح مختصری درباره موقعیت‌هایی که اعتماد به نفس شما را کاهش می‌دهند یا اهداف خاصی که دارید..."></textarea>
+                            </div>
+                            <button type="submit" class="btn">تولید برنامه PDF شخصی</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="ai-image fade-in">
+                    <img src="https://vofour.com/wp-content/uploads/2023/05/what-is-self-confidence.jpg" alt="اعتماد به نفس" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"350\" viewBox=\"0 0 400 350\"><rect width=\"400\" height=\"350\" fill=\"%2381ecec\"/><text x=\"200\" y=\"180\" font-family=\"Arial\" font-size=\"24\" text-anchor=\"middle\" fill=\"%232c3e50\">اعتماد به نفس</text></svg>'; this.classList.add('image-placeholder');">
+                    <h3>برنامه PDF قابل دانلود</h3>
+                    <p>برنامه شما به صورت فایل PDF با طراحی زیبا و قابل پرینت تولید خواهد شد</p>
+                </div>
+            </div>
+            
+            <!-- بخش نمایش برنامه تولید شده -->
+            <div class="program-result" id="programResult">
+                <div class="pdf-preview">
+                    <h3>پیش‌نمایش برنامه شخصی شما</h3>
+                    <div class="pdf-preview-content" id="pdfPreview">
+                        <!-- محتوای PDF اینجا نمایش داده می‌شود -->
+                    </div>
+                </div>
+                
+                <div class="pdf-actions">
+                    <button class="btn" id="downloadPdfBtn">
+                        <i class="fas fa-download"></i> دانلود فایل PDF
+                    </button>
+                    <button class="btn btn-secondary" id="printPdfBtn">
+                        <i class="fas fa-print"></i> پرینت برنامه
+                    </button>
+                    <button class="btn" style="background-color: #6c5ce7;" id="saveTemplateBtn">
+                        <i class="fas fa-save"></i> ذخیره به عنوان قالب
+                    </button>
+                    <button class="btn" style="background-color: #e17055;" id="newProgramBtn">
+                        <i class="fas fa-redo"></i> برنامه جدید
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش نمونه برنامه‌ها -->
+    <section class="sample-programs" id="sample-programs">
+        <div class="container">
+            <h2 class="section-title">نمونه برنامه‌های PDF</h2>
+            <p style="text-align: center; margin-bottom: 40px; font-size: 1.1rem;">برخی از برنامه‌های نمونه که می‌توانید دانلود و مشاهده کنید:</p>
+            
+            <div class="programs-container">
+                <div class="program-card fade-in">
+                    <img src="https://www.wikiravan.com/blog/wp-content/uploads/2023/11/increasing-self-confidence.jpg" alt="غلبه بر ترس از صحبت در جمع" class="program-image" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"180\" viewBox=\"0 0 400 180\"><rect width=\"400\" height=\"180\" fill=\"%2381ecec\"/><text x=\"200\" y=\"100\" font-family=\"Arial\" font-size=\"20\" text-anchor=\"middle\" fill=\"%232c3e50\">غلبه بر ترس از صحبت در جمع</text></svg>'; this.classList.add('image-placeholder');">
+                    <h3>برنامه غلبه بر ترس از صحبت در جمع</h3>
+                    <p>یک برنامه ۲۱ روزه برای کاهش اضطراب اجتماعی و افزایش اعتماد به نفس در موقعیت‌های عمومی</p>
+                    <div style="margin-top: 20px;">
+                        <button class="btn" onclick="downloadSamplePdf('social')" style="padding: 8px 20px; font-size: 0.9rem;">
+                            <i class="fas fa-eye"></i> مشاهده نمونه PDF
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="program-card fade-in">
+                    <img src="https://fcc.rihu.ac.ir/images/news/1401/%D8%A7%D8%B9%D8%AA%D9%85%D8%A7%D8%AF%20%D8%A8%D9%87%20%D9%86%D9%81%D8%B3%20%D8%A8%DB%8C%D8%B4%D8%AA%D8%B1.jpeg" alt="اعتماد به نفس در محیط کار" class="program-image" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"180\" viewBox=\"0 0 400 180\"><rect width=\"400\" height=\"180\" fill=\"%2381ecec\"/><text x=\"200\" y=\"100\" font-family=\"Arial\" font-size=\"20\" text-anchor=\"middle\" fill=\"%232c3e50\">اعتماد به نفس در محیط کار</text></svg>'; this.classList.add('image-placeholder');">
+                    <h3>برنامه تقویت اعتماد به نفس در محیط کار</h3>
+                    <p>برنامه‌ای متمرکز بر بهبود عملکرد شغلی، جسارت در ابراز نظر و پیشرفت حرفه‌ای</p>
+                    <div style="margin-top: 20px;">
+                        <button class="btn" onclick="downloadSamplePdf('work')" style="padding: 8px 20px; font-size: 0.9rem;">
+                            <i class="fas fa-eye"></i> مشاهده نمونه PDF
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="program-card fade-in">
+                    <img src="https://vofour.com/wp-content/uploads/2023/05/self-confidence-building.jpg" alt="افزایش عزت نفس" class="program-image" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"180\" viewBox=\"0 0 400 180\"><rect width=\"400\" height=\"180\" fill=\"%2381ecec\"/><text x=\"200\" y=\"100\" font-family=\"Arial\" font-size=\"20\" text-anchor=\"middle\" fill=\"%232c3e50\">افزایش عزت نفس</text></svg>'; this.classList.add('image-placeholder');">
+                    <h3>برنامه افزایش عزت نفس و خودباوری</h3>
+                    <p>تمرین‌های روزانه برای بهبود تصویر از خود، پذیرش خود و ایجاد نگرش مثبت به زندگی</p>
+                    <div style="margin-top: 20px;">
+                        <button class="btn" onclick="downloadSamplePdf('self-esteem')" style="padding: 8px 20px; font-size: 0.9rem;">
+                            <i class="fas fa-eye"></i> مشاهده نمونه PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش گالری تصاویر انگیزشی -->
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <h2 class="section-title">گالری تصاویر انگیزشی</h2>
+            <p style="text-align: center; margin-bottom: 40px; font-size: 1.1rem;">تصاویر انگیزشی برای افزایش اعتماد به نفس و خودباوری</p>
+            
+            <div class="gallery-container">
+                <div class="gallery-item fade-in">
+                    <img src="https://vofour.com/wp-content/uploads/2023/05/what-is-self-confidence.jpg" alt="اعتماد به نفس چیست" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"200\" viewBox=\"0 0 400 200\"><rect width=\"400\" height=\"200\" fill=\"%2381ecec\"/><text x=\"200\" y=\"110\" font-family=\"Arial\" font-size=\"18\" text-anchor=\"middle\" fill=\"%232c3e50\">اعتماد به نفس چیست</text></svg>';">
+                    <div class="gallery-caption">
+                        <h4>اعتماد به نفس چیست؟</h4>
+                        <p>تصویر مفهومی اعتماد به نفس و خودباوری</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item fade-in">
+                    <img src="https://www.wikiravan.com/blog/wp-content/uploads/2023/11/increasing-self-confidence.jpg" alt="افزایش اعتماد به نفس" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"200\" viewBox=\"0 0 400 200\"><rect width=\"400\" height=\"200\" fill=\"%2381ecec\"/><text x=\"200\" y=\"110\" font-family=\"Arial\" font-size=\"18\" text-anchor=\"middle\" fill=\"%232c3e50\">افزایش اعتماد به نفس</text></svg>';">
+                    <div class="gallery-caption">
+                        <h4>راهکارهای افزایش اعتماد به نفس</h4>
+                        <p>تمرین‌های عملی برای تقویت خودباوری</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item fade-in">
+                    <img src="https://fcc.rihu.ac.ir/images/news/1401/%D8%A7%D8%B9%D8%AA%D9%85%D8%A7%D8%AF%20%D8%A8%D9%87%20%D9%86%D9%81%D8%B3%20%D8%A8%DB%8C%D8%B4%D8%AA%D8%B1.jpeg" alt="اعتماد به نفس بیشتر" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"200\" viewBox=\"0 0 400 200\"><rect width=\"400\" height=\"200\" fill=\"%2381ecec\"/><text x=\"200\" y=\"110\" font-family=\"Arial\" font-size=\"18\" text-anchor=\"middle\" fill=\"%232c3e50\">اعتماد به نفس بیشتر</text></svg>';">
+                    <div class="gallery-caption">
+                        <h4>چگونه اعتماد به نفس بیشتری داشته باشیم؟</h4>
+                        <p>راهکارهای علمی و عملی</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item fade-in">
+                    <img src="https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="مهارت‌های ارتباطی" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"200\" viewBox=\"0 0 400 200\"><rect width=\"400\" height=\"200\" fill=\"%2381ecec\"/><text x=\"200\" y=\"110\" font-family=\"Arial\" font-size=\"18\" text-anchor=\"middle\" fill=\"%232c3e50\">مهارت‌های ارتباطی</text></svg>';">
+                    <div class="gallery-caption">
+                        <h4>تقویت مهارت‌های ارتباطی</h4>
+                        <p>کلید افزایش اعتماد به نفس در روابط اجتماعی</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش درباره ما -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">درباره ما</h2>
+            <div class="ai-container fade-in">
+                <div class="ai-image">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="درباره ما" class="about-image" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\" viewBox=\"0 0 400 300\"><rect width=\"400\" height=\"300\" fill=\"%2381ecec\"/><text x=\"200\" y=\"160\" font-family=\"Arial\" font-size=\"24\" text-anchor=\"middle\" fill=\"%232c3e50\">درباره ما</text></svg>'; this.classList.add('image-placeholder');">
+                </div>
+                <div class="ai-content">
+                    <h3>تولید برنامه‌های PDF شخصی‌سازی شده</h3>
+                    <p>ما با ترکیب علم روانشناسی و فناوری هوش مصنوعی، برنامه‌های شخصی‌سازی شده برای افزایش اعتماد به نفس تولید می‌کنیم. هر برنامه به صورت یک فایل PDF زیبا و حرفه‌ای ارائه می‌شود که می‌توانید آن را دانلود کرده، پرینت بگیرید و به صورت روزانه از آن استفاده کنید.</p>
+                    <p>برنامه‌های PDF ما شامل تمرین‌های عملی، تکنیک‌های اثبات شده روانشناسی و راهکارهای قدم به قدم برای غلبه بر چالش‌های اعتماد به نفس هستند.</p>
+                    <h3>مزایای برنامه PDF:</h3>
+                    <ul style="padding-right: 20px; margin-top: 15px;">
+                        <li>دسترسی آسان حتی بدون اینترنت</li>
+                        <li>قابلیت پرینت و استفاده فیزیکی</li>
+                        <li>امکان یادداشت‌برداری و علامت‌گذاری</li>
+                        <li>قالب منظم و سازمان‌یافته</li>
+                        <li>مناسب برای پیگیری بلندمدت</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش خدمات -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">خدمات ما</h2>
+            <div class="services-container">
+                <div class="service-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="مشاوره هوشمند" class="service-image" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"200\" viewBox=\"0 0 400 200\"><rect width=\"400\" height=\"200\" fill=\"%2381ecec\"/><text x=\"200\" y=\"110\" font-family=\"Arial\" font-size=\"20\" text-anchor=\"middle\" fill=\"%232c3e50\">مشاوره هوشمند</text></svg>'; this.classList.add('image-placeholder');">
+                    <div class="service-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>مشاوره هوشمند اعتماد به نفس</h3>
+                    <p>دریافت مشاوره شخصی‌سازی شده توسط هوش مصنوعی برای شناسایی ریشه مشکلات اعتماد به نفس و ارائه راهکارهای عملی</p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="برنامه تمرین روزانه" class="service-image" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"200\" viewBox=\"0 0 400 200\"><rect width=\"400\" height=\"200\" fill=\"%2381ecec\"/><text x=\"200\" y=\"110\" font-family=\"Arial\" font-size=\"18\" text-anchor=\"middle\" fill=\"%232c3e50\">برنامه تمرین روزانه</text></svg>'; this.classList.add('image-placeholder');">
+                    <div class="service-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3>برنامه تمرین روزانه</h3>
+                    <p>برنامه‌های تمرین روزانه متناسب با سطح و نیاز شما برای تقویت تدریجی اعتماد به نفس در موقعیت‌های مختلف</p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="پیگیری پیشرفت" class="service-image" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"200\" viewBox=\"0 0 400 200\"><rect width=\"400\" height=\"200\" fill=\"%2381ecec\"/><text x=\"200\" y=\"110\" font-family=\"Arial\" font-size=\"20\" text-anchor=\"middle\" fill=\"%232c3e50\">پیگیری پیشرفت</text></svg>'; this.classList.add('image-placeholder');">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>پیگیری پیشرفت</h3>
+                    <p>سیستم هوشمند پیگیری پیشرفت که بهبودهای شما را ثبت کرده و برنامه را بر اساس آن به‌روزرسانی می‌کند</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش مقالات -->
+    <section class="articles" id="articles">
+        <div class="container">
+            <h2 class="section-title">مقالات توسعه فردی</h2>
+            <div class="articles-container">
+                <div class="article-card fade-in">
+                    <img src="https://www.wikiravan.com/blog/wp-content/uploads/2023/11/increasing-self-confidence-2.jpg" alt="غلبه بر ترس از صحبت در جمع" class="article-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"200\" viewBox=\"0 0 400 200\"><rect width=\"400\" height=\"200\" fill=\"%2381ecec\"/><text x=\"200\" y=\"110\" font-family=\"Arial\" font-size=\"18\" text-anchor=\"middle\" fill=\"%232c3e50\">غلبه بر ترس از صحبت در جمع</text></svg>';">
+                    <div class="article-content">
+                        <h3>غلبه بر ترس از صحبت در جمع</h3>
+                        <p>راهکارهای عملی برای کاهش اضطراب و افزایش اعتماد به نفس در موقعیت‌های اجتماعی و سخنرانی‌ها</p>
+                        <a href="#" class="btn" style="padding: 8px 20px; margin-top: 15px; font-size: 0.9rem;">مطالعه مقاله</a>
+                    </div>
+                </div>
+                
+                <div class="article-card fade-in">
+                    <img src="https://vofour.com/wp-content/uploads/2023/05/self-confidence-tips.jpg" alt="تکنیک‌های تأیید خود" class="article-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"200\" viewBox=\"0 0 400 200\"><rect width=\"400\" height=\"200\" fill=\"%2381ecec\"/><text x=\"200\" y=\"110\" font-family=\"Arial\" font-size=\"18\" text-anchor=\"middle\" fill=\"%232c3e50\">تکنیک‌های تأیید خود</text></svg>';">
+                    <div class="article-content">
+                        <h3>تکنیک‌های تأیید خود</h3>
+                        <p>چگونه با گفتگوی درونی مثبت، اعتماد به نفس خود را تقویت کرده و نگرش منفی را کاهش دهیم</p>
+                        <a href="#" class="btn" style="padding: 8px 20px; margin-top: 15px; font-size: 0.9rem;">مطالعه مقاله</a>
+                    </div>
+                </div>
+                
+                <div class="article-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="هدف‌گذاری برای رشد شخصی" class="article-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"200\" viewBox=\"0 0 400 200\"><rect width=\"400\" height=\"200\" fill=\"%2381ecec\"/><text x=\"200\" y=\"110\" font-family=\"Arial\" font-size=\"18\" text-anchor=\"middle\" fill=\"%232c3e50\">هدف‌گذاری برای رشد شخصی</text></svg>';">
+                    <div class="article-content">
+                        <h3>هدف‌گذاری برای رشد شخصی</h3>
+                        <p>نحوه تعیین اهداف واقع‌بینانه و مؤثر برای توسعه شخصی و افزایش اعتماد به نفس پایدار</p>
+                        <a href="#" class="btn" style="padding: 8px 20px; margin-top: 15px; font-size: 0.9rem;">مطالعه مقاله</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- فوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <h2 class="logo" style="color: var(--white); margin-bottom: 20px;">مشاور <span>توسعه فردی</span></h2>
+                    <p>ما با استفاده از فناوری هوش مصنوعی و دانش روانشناسی، برنامه‌های PDF شخصی‌سازی شده برای افزایش اعتماد به نفس تولید می‌کنیم. برنامه‌های ما قابل دانلود و پرینت هستند.</p>
+                    <div style="margin-top: 20px;">
+                        <a href="#" style="margin-left: 15px; font-size: 1.2rem;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="margin-left: 15px; font-size: 1.2rem;"><i class="fab fa-telegram"></i></a>
+                        <a href="#" style="margin-left: 15px; font-size: 1.2rem;"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>لینک‌های سریع</h3>
+                    <ul>
+                        <li><a href="#home">صفحه اصلی</a></li>
+                        <li><a href="#about">درباره ما</a></li>
+                        <li><a href="#services">خدمات ما</a></li>
+                        <li><a href="#articles">مقالات</a></li>
+                        <li><a href="#gallery">گالری انگیزشی</a></li>
+                        <li><a href="#ai-program">برنامه PDF شخصی</a></li>
+                        <li><a href="#sample-programs">نمونه برنامه‌ها</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>تماس با ما</h3>
+                    <ul>
+                        <li><i class="fas fa-phone" style="margin-left: 8px;"></i> ۰۲۱-۱۲۳۴۵۶۷۸</li>
+                        <li><i class="fas fa-envelope" style="margin-left: 8px;"></i> info@moshaver-toose-fardi.com</li>
+                        <li><i class="fas fa-map-marker-alt" style="margin-left: 8px;"></i> تهران، خیابان ولیعصر</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                طراحی شده توسط گروه طراحی وب مشاور توسعه فردی
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // مدیریت منوی موبایل
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mainNav').classList.toggle('active');
+        });
+        
+        // بستن منو هنگام کلیک روی لینک
+        document.querySelectorAll('#mainNav a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mainNav').classList.remove('active');
+            });
+        });
+        
+        // ذخیره اطلاعات برنامه تولید شده
+        let userProgramData = null;
+        
+        // مدیریت فرم هوش مصنوعی
+        document.getElementById('aiForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // دریافت مقادیر فرم
+            const name = document.getElementById('name').value;
+            const age = document.getElementById('age').value;
+            const gender = document.getElementById('gender').value;
+            const challenge = document.getElementById('challenge').value;
+            const details = document.getElementById('details').value;
+            
+            // ذخیره داده‌های کاربر
+            userProgramData = {
+                name,
+                age,
+                gender,
+                challenge,
+                details,
+                generationDate: new Date().toLocaleDateString('fa-IR'),
+                programId: 'PROG-' + Date.now().toString().slice(-6)
+            };
+            
+            // تولید محتوای پیش‌نمایش PDF
+            generatePdfPreview(userProgramData);
+            
+            // نمایش بخش نتیجه
+            document.getElementById('programResult').classList.add('active');
+            
+            // اسکرول به بخش نتیجه
+            window.scrollTo({
+                top: document.getElementById('programResult').offsetTop - 100,
+                behavior: 'smooth'
+            });
+        });
+        
+        // تابع تولید پیش‌نمایش PDF
+        function generatePdfPreview(data) {
+            const challengeText = {
+                'social': 'ترس از صحبت در جمع یا موقعیت‌های اجتماعی',
+                'decision': 'عدم توانایی در تصمیم گیری',
+                'criticism': 'ترس از قضاوت یا انتقاد دیگران',
+                'self-worth': 'احساس بی‌ارزشی یا ناتوانی',
+                'expression': 'ناتوانی در بیان نظرات یا احساسات',
+                'work': 'اعتماد به نفس پایین در محیط کار'
+            };
+            
+            const genderText = {
+                'male': 'آقا',
+                'female': 'خانم',
+                'other': ''
+            };
+            
+            const challengeTitle = challengeText[data.challenge] || data.challenge;
+            
+            // تولید محتوای پیش‌نمایش
+            const previewContent = `
+                <h3 style="color: var(--primary-dark); text-align: center; margin-bottom: 20px;">برنامه شخصی افزایش اعتماد به نفس</h3>
+                
+                <div style="background-color: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                    <p><strong>نام:</strong> ${data.name} ${genderText[data.gender] ? '(' + genderText[data.gender] + ')' : ''}</p>
+                    <p><strong>سن:</strong> ${data.age} سال</p>
+                    <p><strong>چالش اصلی:</strong> ${challengeTitle}</p>
+                    <p><strong>تاریخ تولید برنامه:</strong> ${data.generationDate}</p>
+                    <p><strong>کد برنامه:</strong> ${data.programId}</p>
+                </div>
+                
+                <h4>برنامه ۳۰ روزه افزایش اعتماد به نفس</h4>
+                <p>این برنامه بر اساس تحلیل هوش مصنوعی از نیازهای شما طراحی شده است. هر روز یک تمرین خاص برای شما در نظر گرفته شده که به تدریج اعتماد به نفس شما را افزایش می‌دهد.</p>
+                
+                <h4>هفته اول: خودآگاهی و پذیرش</h4>
+                ${generateWeekDays(1, 7)}
+                
+                <h4>هفته دوم: مهارت‌های ارتباطی</h4>
+                ${generateWeekDays(8, 14)}
+                
+                <h4>هفته سوم: مقابله با ترس‌ها</h4>
+                ${generateWeekDays(15, 21)}
+                
+                <h4>هفته چهارم: تثبیت و رشد</h4>
+                ${generateWeekDays(22, 30)}
+                
+                <div style="margin-top: 25px; padding: 15px; background-color: #e8f6f6; border-radius: 8px;">
+                    <h4>نکات مهم:</h4>
+                    <ul>
+                        <li>این برنامه را به صورت روزانه و منظم دنبال کنید</li>
+                        <li>تجربیات و پیشرفت خود را در جایگاه مشخص شده یادداشت کنید</li>
+                        <li>در صورت نیاز می‌توانید برنامه را با مشاور توسعه فردی تنظیم کنید</li>
+                        <li>این فایل PDF را پرینت گرفته و در دسترس قرار دهید</li>
+                    </ul>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px dashed #ddd;">
+                    <p>برنامه تولید شده توسط سیستم هوش مصنوعی مشاور توسعه فردی</p>
+                    <p>تاریخ اعتبار: ۳ ماه از تاریخ تولید</p>
+                </div>
+            `;
+            
+            document.getElementById('pdfPreview').innerHTML = previewContent;
+        }
+        
+        // تولید روزهای برنامه
+        function generateWeekDays(start, end) {
+            let daysHtml = '';
+            const dayExercises = [
+                "تمرین تنفس عمیق و مدیتیشن ۱۰ دقیقه‌ای",
+                "نوشتن سه نقطه قوت شخصی در دفتر یادداشت",
+                "ابراز یک نظر یا خواسته در یک موقعیت ساده",
+                "تماس چشمی به مدت ۵ ثانیه بیشتر از حد معمول",
+                "انجام یک فعالیت جدید که کمی چالش‌برانگیز است",
+                "قدردانی از خود برای یک دستاورد کوچک",
+                "بررسی پیشرفت هفتگی و تنظیم اهداف جدید"
+            ];
+            
+            for (let day = start; day <= end; day++) {
+                const exerciseIndex = (day - 1) % dayExercises.length;
+                daysHtml += `
+                    <div class="program-day">
+                        <strong>روز ${day}:</strong> ${dayExercises[exerciseIndex]}
+                    </div>
+                `;
+            }
+            
+            return daysHtml;
+        }
+        
+        // دکمه دانلود PDF
+        document.getElementById('downloadPdfBtn').addEventListener('click', function() {
+            if (!userProgramData) {
+                alert('لطفا ابتدا برنامه خود را تولید کنید');
+                return;
+            }
+            
+            generateAndDownloadPdf(userProgramData);
+        });
+        
+        // دکمه پرینت
+        document.getElementById('printPdfBtn').addEventListener('click', function() {
+            window.print();
+        });
+        
+        // دکمه ذخیره قالب
+        document.getElementById('saveTemplateBtn').addEventListener('click', function() {
+            if (!userProgramData) {
+                alert('لطفا ابتدا برنامه خود را تولید کنید');
+                return;
+            }
+            
+            // ذخیره در localStorage
+            const savedPrograms = JSON.parse(localStorage.getItem('confidencePrograms') || '[]');
+            savedPrograms.push({
+                ...userProgramData,
+                saveDate: new Date().toLocaleDateString('fa-IR')
+            });
+            localStorage.setItem('confidencePrograms', JSON.stringify(savedPrograms));
+            
+            alert('برنامه شما با موفقیت ذخیره شد. می‌توانید آن را از بخش "برنامه‌های ذخیره شده" مشاهده کنید.');
+        });
+        
+        // دکمه برنامه جدید
+        document.getElementById('newProgramBtn').addEventListener('click', function() {
+            document.getElementById('aiForm').reset();
+            document.getElementById('programResult').classList.remove('active');
+            userProgramData = null;
+        });
+        
+        // تابع تولید و دانلود PDF با jsPDF
+        function generateAndDownloadPdf(data) {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({
+                orientation: 'portrait',
+                unit: 'mm',
+                format: 'a4'
+            });
+            
+            // اطلاعات برنامه
+            const challengeText = {
+                'social': 'ترس از صحبت در جمع یا موقعیت‌های اجتماعی',
+                'decision': 'عدم توانایی در تصمیم گیری',
+                'criticism': 'ترس از قضاوت یا انتقاد دیگران',
+                'self-worth': 'احساس بی‌ارزشی یا ناتوانی',
+                'expression': 'ناتوانی در بیان نظرات یا احساسات',
+                'work': 'اعتماد به نفس پایین در محیط کار'
+            };
+            
+            // هدر PDF
+            doc.setFillColor(129, 236, 236);
+            doc.rect(0, 0, 210, 30, 'F');
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(20);
+            doc.text('برنامه شخصی افزایش اعتماد به نفس', 105, 20, { align: 'center' });
+            
+            // اطلاعات کاربر
+            doc.setTextColor(0, 0, 0);
+            doc.setFontSize(12);
+            let yPos = 40;
+            
+            doc.text(`نام: ${data.name}`, 20, yPos);
+            doc.text(`سن: ${data.age} سال`, 120, yPos);
+            yPos += 10;
+            
+            doc.text(`چالش اصلی: ${challengeText[data.challenge]}`, 20, yPos);
+            yPos += 10;
+            
+            doc.text(`تاریخ تولید: ${data.generationDate}`, 20, yPos);
+            doc.text(`کد برنامه: ${data.programId}`, 120, yPos);
+            yPos += 15;
+            
+            // توضیحات برنامه
+            doc.setFontSize(14);
+            doc.text('برنامه ۳۰ روزه افزایش اعتماد به نفس', 20, yPos);
+            yPos += 10;
+            
+            doc.setFontSize(11);
+            const programDesc = "این برنامه بر اساس تحلیل هوش مصنوعی از نیازهای شما طراحی شده است. هر روز یک تمرین خاص برای شما در نظر گرفته شده که به تدریج اعتماد به نفس شما را افزایش می‌دهد. لطفاً این برنامه را به صورت روزانه و منظم دنبال کنید.";
+            doc.text(programDesc, 20, yPos, { maxWidth: 170 });
+            yPos += 20;
+            
+            // جدول برنامه هفتگی
+            doc.setFontSize(13);
+            doc.text('برنامه هفتگی:', 20, yPos);
+            yPos += 10;
+            
+            // ایجاد جدول با autoTable
+            doc.autoTable({
+                startY: yPos,
+                head: [['هفته', 'تمرین اصلی', 'هدف']],
+                body: [
+                    ['هفته ۱', 'خودآگاهی و پذیرش', 'شناخت نقاط قوت و ضعف'],
+                    ['هفته ۲', 'مهارت‌های ارتباطی', 'بهبود تعاملات اجتماعی'],
+                    ['هفته ۳', 'مقابله با ترس‌ها', 'غلبه بر موقعیت‌های اضطراب‌آور'],
+                    ['هفته ۴', 'تثبیت و رشد', 'تقویت اعتماد به نفس پایدار']
+                ],
+                theme: 'grid',
+                headStyles: { fillColor: [129, 236, 236] },
+                margin: { left: 20, right: 20 }
+            });
+            
+            // اضافه کردن صفحه دوم با تمرین‌های روزانه
+            doc.addPage();
+            yPos = 30;
+            
+            doc.setFontSize(16);
+            doc.text('تمرین‌های روزانه هفته اول', 105, yPos, { align: 'center' });
+            yPos += 15;
+            
+            // تمرین‌های روزانه
+            const dailyExercises = [
+                { day: 1, exercise: "تمرین تنفس عمیق به مدت ۱۰ دقیقه", note: "در مکانی آرام بنشینید و بر تنفس خود تمرکز کنید" },
+                { day: 2, exercise: "نوشتن سه نقطه قوت شخصی", note: "در دفتر یادداشت خود سه ویژگی مثبت خود را بنویسید" },
+                { day: 3, exercise: "ابراز یک نظر ساده", note: "در یک موقعیت روزانه نظر خود را بیان کنید" },
+                { day: 4, exercise: "تماس چشمی بیشتر", note: "در مکالمه‌ها تماس چشمی را حفظ کنید" },
+                { day: 5, exercise: "انجام یک کار جدید", note: "کاری را که معمولاً انجام نمی‌دهید، امتحان کنید" },
+                { day: 6, exercise: "قدردانی از خود", note: "برای یک دستاورد کوچک از خود تشکر کنید" },
+                { day: 7, exercise: "بررسی پیشرفت هفته", note: "نقاط قوت و بهبودهای خود را مرور کنید" }
+            ];
+            
+            doc.setFontSize(11);
+            dailyExercises.forEach(item => {
+                if (yPos > 270) {
+                    doc.addPage();
+                    yPos = 30;
+                }
+                
+                doc.text(`روز ${item.day}: ${item.exercise}`, 25, yPos);
+                doc.setFontSize(9);
+                doc.text(`نکته: ${item.note}`, 30, yPos + 5);
+                doc.setFontSize(11);
+                yPos += 15;
+            });
+            
+            // صفحه آخر با نکات
+            doc.addPage();
+            yPos = 30;
+            
+            doc.setFontSize(16);
+            doc.text('نکات مهم برای اجرای برنامه', 105, yPos, { align: 'center' });
+            yPos += 20;
+            
+            const tips = [
+                "برنامه را به صورت روزانه و منظم دنبال کنید",
+                "تجربیات و احساسات خود را در دفتر یادداشت ثبت کنید",
+                "در صورت نیاز به حمایت بیشتر، با مشاور توسعه فردی تماس بگیرید",
+                "این فایل را پرینت گرفته و در جایی قرار دهید که همیشه ببینید",
+                "پیشرفت خود را هر هفته مرور و جشن بگیرید",
+                "صبور باشید - ایجاد اعتماد به نفس پایدار زمان می‌برد",
+                "برنامه را با شرایط خود تطبیق دهید و در صورت نیاز اصلاح کنید"
+            ];
+            
+            doc.setFontSize(11);
+            tips.forEach((tip, index) => {
+                doc.text(`${index + 1}. ${tip}`, 25, yPos);
+                yPos += 10;
+            });
+            
+            yPos += 10;
+            doc.setFontSize(10);
+            doc.setTextColor(100, 100, 100);
+            doc.text('برنامه تولید شده توسط سیستم هوش مصنوعی مشاور توسعه فردی', 105, yPos, { align: 'center' });
+            yPos += 6;
+            doc.text('تاریخ اعتبار: ۳ ماه از تاریخ تولید', 105, yPos, { align: 'center' });
+            
+            // دانلود فایل PDF
+            doc.save(`برنامه-اعتماد-به-نفس-${data.programId}.pdf`);
+        }
+        
+        // نمایش نمونه PDF
+        function downloadSamplePdf(type) {
+            const sampleData = {
+                name: "نمونه کاربر",
+                age: 30,
+                gender: "other",
+                challenge: type,
+                details: "این یک نمونه از برنامه تولید شده است",
+                generationDate: new Date().toLocaleDateString('fa-IR'),
+                programId: 'SAMPLE-' + type.toUpperCase()
+            };
+            
+            userProgramData = sampleData;
+            generatePdfPreview(sampleData);
+            document.getElementById('programResult').classList.add('active');
+            
+            window.scrollTo({
+                top: document.getElementById('programResult').offsetTop - 100,
+                behavior: 'smooth'
+            });
+        }
+        
+        // افزودن انیمیشن به المان‌ها هنگام اسکرول
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.style.opacity = "1";
+                    element.style.transform = "translateY(0)";
+                }
+            });
+        };
+        
+        // تنظیم حالت اولیه برای المان‌های fade-in
+        fadeElements.forEach(element => {
+            element.style.opacity = "0";
+            element.style.transform = "translateY(20px)";
+            element.style.transition = "opacity 0.8s ease, transform 0.8s ease";
+        });
+        
+        // اجرای اولیه و هنگام اسکرول
+        window.addEventListener('scroll', fadeInOnScroll);
+        window.addEventListener('load', fadeInOnScroll);
+        
+        // مدیریت تصاویر لود نشده
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.addEventListener('error', function() {
+                    this.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="%2381ecec"/><text x="200" y="160" font-family="Arial" font-size="24" text-anchor="middle" fill="%232c3e50">تصویر</text></svg>';
+                    this.classList.add('image-placeholder');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
